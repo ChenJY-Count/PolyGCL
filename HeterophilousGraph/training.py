@@ -186,7 +186,6 @@ if __name__ == "__main__":
 
         best_val_acc = 0
         eval_acc = 0
-        bad_counter = 0
 
         n_classes = n_classes if args.dataname in ['roman_empire', 'amazon_ratings'] else 1
 
@@ -220,13 +219,9 @@ if __name__ == "__main__":
                     val_acc = roc_auc_score(y_true=val_labels.cpu().numpy(), y_score=val_logits.squeeze(-1).cpu().numpy())
                     test_acc = roc_auc_score(y_true=test_labels.cpu().numpy(), y_score=test_logits.squeeze(-1).cpu().numpy())
 
-                if val_acc >= best_val_acc:
-                    bad_counter = 0
+                if val_acc > best_val_acc:
                     best_val_acc = val_acc
-                    if test_acc > eval_acc:
-                        eval_acc = test_acc
-                else:
-                    bad_counter += 1
+                    eval_acc = test_acc
 
         print(i, 'Linear evaluation accuracy:{:.4f}'.format(eval_acc))
         if torch.is_tensor(eval_acc):
