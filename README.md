@@ -1,6 +1,7 @@
 ## PolyGCL: GRAPH CONTRASTIVE LEARNING via Learnable Spectral Polynomial Filters
 
 This repository contains a PyTorch implementation of ICLR 2024 paper "[*PolyGCL: GRAPH CONTRASTIVE LEARNING via Learnable Spectral Polynomial Filters*](https://openreview.net/pdf?id=y21ZO6M86t)".
+[*Arxiv version*](https://arxiv.org/pdf/2612.44376).
 
 
 ## Environment Settings    
