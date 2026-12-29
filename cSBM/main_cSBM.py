@@ -203,7 +203,6 @@ if __name__ == "__main__":
 
         best_val_acc = 0
         eval_acc = 0
-        bad_counter = 0
 
         logreg = LogReg(hid_dim=args.hid_dim, n_classes=n_classes)
 
@@ -231,14 +230,10 @@ if __name__ == "__main__":
 
                 val_acc = th.sum(val_preds == val_labels).float() / val_labels.shape[0]
                 test_acc = th.sum(test_preds == test_labels).float() / test_labels.shape[0]
-
-                if val_acc >= best_val_acc:
-                    bad_counter = 0
+                
+                if val_acc > best_val_acc:
                     best_val_acc = val_acc
-                    if test_acc > eval_acc:
-                        eval_acc = test_acc
-                else:
-                    bad_counter += 1
+                    eval_acc = test_acc
 
         print(i, 'Linear evaluation accuracy:{:.4f}'.format(eval_acc))
         results.append(eval_acc.cpu().data)
